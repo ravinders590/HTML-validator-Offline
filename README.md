@@ -6,6 +6,8 @@ Chrome cannot run a `.jar`, so there are two parts:
 
 - `extension/`: the Chrome extension.
 - `host/`: a small helper that Chrome starts by itself and that runs `vnu.jar`.
+## Download VNU JaR
+https://drive.google.com/file/d/1UscTn9GlcjrpIRqKJ47Ngh7ERKrCrsaO/view?usp=sharing
 
 ## Install (Windows)
 
