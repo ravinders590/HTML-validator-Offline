@@ -1,0 +1,9 @@
+{
+  "name": "com.local.vnu_validator",
+  "description": "Runs vnu.jar for the Vnu HTML Validator extension",
+  "path": "D:\\flexjobs\\html\\vnu-chrome-extension\\host\\run-host.bat",
+  "type": "stdio",
+  "allowed_origins": [
+    "chrome-extension://mhcbaeifjbcaddjjplciccdbglnbolej/"
+  ]
+}

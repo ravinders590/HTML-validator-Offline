@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Vnu HTML Validator</title>
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+<header>
+  <h1>HTML Validator</h1>
+  <button id="show-page" type="button" aria-pressed="true">Current page</button>
+  <button id="show-multi" type="button">Multiple pages</button>
+  <button id="show-history" type="button" aria-pressed="false">History</button>
+</header>
+<section id="page-view" aria-label="Current page">
+  <p id="url"></p>
+  <div class="row">
+    <select id="mode" aria-label="What to analyze">
+      <option value="source">Page source</option>
+      <option value="dom">Rendered page (after JavaScript)</option>
+    </select>
+    <button id="analyze" type="button" disabled>Analyze HTML</button>
+  </div>
+</section>
+<section id="history-view" aria-label="History" hidden>
+  <div class="row">
+    <span id="history-count"></span>
+    <button id="clear" type="button">Clear history</button>
+  </div>
+  <ol id="history"></ol>
+</section>
+<section id="report-view" aria-label="Report">
+  <div id="saved" hidden>
+    <button id="back" type="button">Back to history</button>
+    <p id="saved-info"></p>
+  </div>
+  <p id="status" role="status"></p>
+  <div id="tools" class="row" hidden>
+    <label><input type="checkbox" value="error" checked> Errors <b id="n-error">0</b></label>
+    <label><input type="checkbox" value="warning" checked> Warnings <b id="n-warning">0</b></label>
+    <label><input type="checkbox" value="info" checked> Info <b id="n-info">0</b></label>
+    <span class="actions">
+      <button id="copy" type="button">Copy report</button>
+      <button id="download" type="button">Download report</button>
+    </span>
+  </div>
+  <p id="downloaded" role="status" hidden><span id="download-info"></span> <button id="show-file" type="button">Show in folder</button></p>
+  <ol id="list"></ol>
+</section>
+<script src="report.js"></script>
+<script src="popup.js"></script>
+</body>
+</html>

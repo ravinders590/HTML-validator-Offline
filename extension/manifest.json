@@ -1,0 +1,15 @@
+{
+  "manifest_version": 3,
+  "name": "Vnu HTML Validator",
+  "description": "Validates the current page with the Nu Html Checker (vnu.jar) on your own computer.",
+  "version": "1.3.0",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAmkl0rgo+FBtAY1uxyoKXXyS6qi+lJlIQmgPasgdfD8qynK9QkcWYYtquKAhruLvzA/Du+n7KU6L51aTvkfvjgZMzjgGmVYKQxnvqgAdJp+opA7+i/oto0lVeBHP8pD321vgLPwd3aBfX7e+hGetsKwnQdAKFAxfnHPiRnXNIOpWPqI5ZjZWmV197HU85WWcPFgrzq5iWXr2LJkBMGDMS5erEYdvdbqGPr9GXL0Oee7gwwtCWLwA/ap6eWxrXN3swnicvKu5gBCO9fHVBw9MiH4BVDGGnK9m8ldJ16u7xceiT9JvlCM0z1BK83BTTK6tLZipUdiQTFa/a/HgxebK2+QIDAQAB",
+  "minimum_chrome_version": "116",
+  "permissions": ["activeTab", "scripting", "nativeMessaging", "storage", "unlimitedStorage", "downloads"],
+  "host_permissions": ["file:///*"],
+  "optional_permissions": ["tabs"],
+  "optional_host_permissions": ["http://*/*", "https://*/*"],
+  "background": { "service_worker": "background.js" },
+  "action": { "default_title": "Analyze this page", "default_popup": "popup.html" },
+  "icons": { "16": "icons/16.png", "48": "icons/48.png", "128": "icons/128.png" }
+}

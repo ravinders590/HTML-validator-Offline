@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Multiple pages - Vnu HTML Validator</title>
+<link rel="icon" href="icons/48.png">
+<link rel="stylesheet" href="popup.css">
+<link rel="stylesheet" href="multi.css">
+</head>
+<body>
+<header>
+  <img src="icons/48.png" alt="" width="28" height="28">
+  <h1>HTML Validator: multiple pages</h1>
+</header>
+<main>
+<section class="panel" aria-label="Pages to analyze">
+  <details id="input" open>
+    <summary><span id="urls-label">Pages to analyze</span> <span id="url-count" class="where"></span></summary>
+    <p id="urls-hint" class="where">One URL per line, up to 100.</p>
+    <textarea id="urls" rows="8" spellcheck="false" aria-labelledby="urls-label" aria-describedby="urls-hint" placeholder="https://example.com/&#10;https://example.com/about"></textarea>
+  </details>
+  <div class="row">
+    <button id="add-tabs" type="button">Add open tabs</button>
+    <select id="mode" aria-label="What to analyze">
+      <option value="source">Page source</option>
+      <option value="dom">Rendered page (after JavaScript)</option>
+    </select>
+    <span class="actions">
+      <button id="stop" type="button" hidden>Stop</button>
+      <button id="analyze-all" type="button">Analyze all</button>
+    </span>
+  </div>
+</section>
+<p id="status" role="status"></p>
+<section id="results" aria-labelledby="results-title" hidden>
+  <progress id="progress" aria-label="Pages analyzed" hidden></progress>
+  <div class="title">
+    <h2 id="results-title">Results</h2>
+    <button id="download" type="button" hidden>Download combined report</button>
+  </div>
+  <p id="downloaded" role="status" hidden><span id="download-info"></span> <button id="show-file" type="button">Show in folder</button></p>
+  <dl class="panel" id="totals">
+    <div><dt>Pages checked</dt><dd id="n-pages">0</dd></div>
+    <div class="error"><dt>Errors</dt><dd id="n-error">0</dd></div>
+    <div class="warning"><dt>Warnings</dt><dd id="n-warning">0</dd></div>
+    <div class="info"><dt>Info</dt><dd id="n-info">0</dd></div>
+  </dl>
+  <div id="tools" hidden>
+    <fieldset id="filter">
+      <legend>Show pages</legend>
+      <label><input type="radio" name="filter" value="all" checked><span>All <b></b></span></label>
+      <label><input type="radio" name="filter" value="errors"><span>With errors <b></b></span></label>
+      <label><input type="radio" name="filter" value="ok"><span>No errors <b></b></span></label>
+      <label><input type="radio" name="filter" value="failed"><span>Not checked <b></b></span></label>
+    </fieldset>
+    <input id="find" type="search" placeholder="Find a URL" aria-label="Find a URL">
+    <select id="sort" aria-label="Order">
+      <option value="errors">Most errors first</option>
+      <option value="list">Order of the list</option>
+    </select>
+  </div>
+  <ol id="pages" class="panel"></ol>
+  <p id="none" hidden>No pages match these filters.</p>
+</section>
+</main>
+<script src="report.js"></script>
+<script src="multi.js"></script>
+</body>
+</html>
